@@ -1,27 +1,20 @@
 import type { Metadata } from "next";
 import { CafeProvider } from "@/components/cafe-provider";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import ChatWidget from "@/components/chat-widget"; // 👈 Capitalized component name, lowercase file path
+import ChatWidget from "@/components/chat-widget";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Brew Heart Cafe | Good Coffee, Great Moments",
-  description: "A neighbourhood cafe with a little extra heart.",
+  title: "Brew-heart Cafe | Coffee, conversations & thoda sa sukoon",
+  description: "A warm little cafe for slow mornings, fresh bakes and good coffee.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-[#fffdf9] text-[#21150f] antialiased">
+      <body className="min-h-screen antialiased">
         <CafeProvider>
-          <Header />
-          <div className="flex-1">{children}</div>
-          <Footer />
-          <ChatWidget /> {/* 👈 Capitalized tag name without .tsx */}
+          {children}
+          <ChatWidget />
         </CafeProvider>
       </body>
     </html>
