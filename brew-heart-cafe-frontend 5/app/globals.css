@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --espresso:#3B241C; --mocha:#76513C; --cream:#F7F0E6; --caramel:#C89B5C; --sage:#89927B; --paper:#FFFDF9; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--espresso); font-family:'DM Sans',sans-serif; }
+a { color:inherit; text-decoration:none; }
+button,input,textarea,select { font:inherit; }
+::selection { background:#e7cda8; color:var(--espresso); }
+.container { width:min(1160px, calc(100% - 48px)); margin-inline:auto; }
+.display { font-family:'Playfair Display',Georgia,serif; letter-spacing:-.04em; }
+.eyebrow { text-transform:uppercase; letter-spacing:.2em; font-size:10px; font-weight:700; color:var(--mocha); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 21px; border-radius:999px; font-size:12px; font-weight:700; transition:.25s ease; border:1px solid var(--espresso); cursor:pointer; }
+.btn-dark { background:var(--espresso); color:white; }
+.btn-dark:hover { background:var(--mocha); transform:translateY(-2px); }
+.btn-light { background:transparent; color:var(--espresso); }
+.btn-light:hover { background:var(--cream); transform:translateY(-2px); }
+.image-cover { width:100%; height:100%; object-fit:cover; display:block; }
+.section-pad { padding:100px 0; }
+.soft-grain { background-image:radial-gradient(#76513c12 .7px,transparent .7px); background-size:7px 7px; }
+.product-image { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+.product-card:hover .product-image { transform:scale(1.055); }
+.nav-link { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#634b3e; transition:color .2s; }
+.nav-link:hover { color:var(--caramel); }
+.input { width:100%; border:1px solid #e5d9ca; background:#fffdf9; padding:13px 15px; border-radius:12px; outline:none; color:var(--espresso); }
+.input:focus { border-color:var(--caramel); box-shadow:0 0 0 3px #c89b5c22; }
+@media(max-width:700px) { .container { width:min(100% - 32px, 1160px); } .section-pad { padding:68px 0; } }

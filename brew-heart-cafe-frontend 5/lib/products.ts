@@ -1,0 +1,14 @@
+import type { Product } from "@/types";
+
+export const products: Product[] = [
+  { id:"cappuccino", name:"Classic Cappuccino", category:"Hot Coffee", price:160, description:"Velvety steamed milk, rich espresso and a soft cocoa finish.", rating:4.9, tag:"Bestseller", image:"https://images.unsplash.com/photo-1572448086422-6f4c5f2b7f9b?auto=format&fit=crop&w=900&q=85" },
+  { id:"latte", name:"Cafe Latte", category:"Hot Coffee", price:180, description:"A comforting espresso classic with silky microfoam.", rating:4.8, image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" },
+  { id:"americano", name:"Americano", category:"Hot Coffee", price:140, description:"Clean, bold espresso opened up with hot water.", rating:4.7, image:"https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" },
+  { id:"macchiato", name:"Caramel Macchiato", category:"Hot Coffee", price:220, description:"Espresso, creamy milk and a delicate caramel drizzle.", rating:4.9, tag:"Chef's special", image:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85" },
+  { id:"spanish", name:"Iced Spanish Latte", category:"Cold Coffee", price:240, description:"Chilled espresso and sweet condensed milk over ice.", rating:4.9, image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" },
+  { id:"frappe", name:"Mocha Frappe", category:"Cold Coffee", price:260, description:"A cool, chocolatey coffee blend topped with cream.", rating:4.8, tag:"Bestseller", image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85" },
+  { id:"strawberry", name:"Strawberry Milkshake", category:"Non-Coffee Drinks", price:190, description:"A nostalgic strawberry shake, blended until dreamy.", rating:4.7, image:"https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=900&q=85" },
+  { id:"croissant", name:"Butter Croissant", category:"Bakery & Desserts", price:120, description:"Golden, flaky layers baked fresh every morning.", rating:4.9, tag:"Fresh today", image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" },
+  { id:"brownie", name:"Chocolate Brownie", category:"Bakery & Desserts", price:150, description:"Deep cocoa, crisp edges and a soft fudgy centre.", rating:4.8, image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" },
+  { id:"sandwich", name:"Peri Peri Cheese Sandwich", category:"Cafe Bites", price:220, description:"Toasted sourdough, melted cheese and a lively peri peri kick.", rating:4.8, image:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85" }
+];
