@@ -1,782 +1,166 @@
-
 "use client";
 
-import { useState } from "react";
-import AIChatbot from "@/components/AIChatbot";
+import { useMemo, useState } from "react";
 
-type Product = {
+type MenuItem = {
   id: number;
   name: string;
-  category: string;
+  category: "coffee" | "mithai" | "oven";
+  label: string;
   price: number;
   description: string;
-  image: string;
 };
 
-const products: Product[] = [
-  {
-    id: 1,
-    name: "Classic Cappuccino",
-    category: "Hot Coffee",
-    price: 160,
-    description: "Rich espresso with smooth steamed milk and creamy foam.",
-    image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=900",
-  },
-  {
-    id: 2,
-    name: "Cafe Latte",
-    category: "Hot Coffee",
-    price: 180,
-    description: "A smooth and comforting blend of espresso and milk.",
-    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900",
-  },
-  {
-    id: 3,
-    name: "Americano",
-    category: "Hot Coffee",
-    price: 140,
-    description: "Bold espresso balanced with hot water.",
-    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900",
-  },
-  {
-    id: 4,
-    name: "Caramel Macchiato",
-    category: "Hot Coffee",
-    price: 220,
-    description: "Espresso, creamy milk and a caramel finish.",
-    image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=900",
-  },
-  {
-    id: 5,
-    name: "Iced Spanish Latte",
-    category: "Cold Coffee",
-    price: 240,
-    description: "Chilled espresso and milk served over ice.",
-    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900",
-  },
-  {
-    id: 6,
-    name: "Mocha Frappe",
-    category: "Cold Coffee",
-    price: 260,
-    description: "A chilled coffee treat with a chocolate flavour.",
-    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=900",
-  },
-  {
-    id: 7,
-    name: "Strawberry Milkshake",
-    category: "Non-Coffee Drinks",
-    price: 190,
-    description: "A creamy and refreshing strawberry drink.",
-    image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=900",
-  },
-  {
-    id: 8,
-    name: "Butter Croissant",
-    category: "Bakery & Desserts",
-    price: 120,
-    description: "A golden, flaky and buttery bakery favourite.",
-    image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900",
-  },
-  {
-    id: 9,
-    name: "Chocolate Brownie",
-    category: "Bakery & Desserts",
-    price: 150,
-    description: "A rich chocolate treat with a soft centre.",
-    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900",
-  },
-  {
-    id: 10,
-    name: "Peri Peri Cheese Sandwich",
-    category: "Cafe Bites",
-    price: 220,
-    description: "A toasted sandwich with cheese and peri peri flavour.",
-    image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=900",
-  },
+const menuItems: MenuItem[] = [
+  { id: 1, name: "Classic Cold Coffee", category: "coffee", label: "Coffee & Cold Brews", price: 180, description: "A chilled, creamy café classic for slow afternoons and sunny little breaks." },
+  { id: 2, name: "Caramel Daydream Latte", category: "coffee", label: "Coffee & Cold Brews", price: 220, description: "Espresso, steamed milk and slow caramel with a quiet pinch of sea salt." },
+  { id: 3, name: "Hazelnut Cappuccino", category: "coffee", label: "Coffee & Cold Brews", price: 190, description: "Toasted hazelnut, espresso and a cloud of softly textured milk." },
+  { id: 4, name: "Vanilla Bean Cold Brew", category: "coffee", label: "Coffee & Cold Brews", price: 210, description: "Slow-steeped coffee with vanilla bean cream and a clean, mellow finish." },
+  { id: 5, name: "Gur Caramel Latte", category: "mithai", label: "Mithai Meets Coffee", price: 230, description: "Double espresso softened with jaggery caramel and warm milk." },
+  { id: 6, name: "Rose Pistachio Cold Brew", category: "mithai", label: "Mithai Meets Coffee", price: 240, description: "Cold brew finished with delicate rose cream and crushed pistachio." },
+  { id: 7, name: "Filter Coffee Tiramisu", category: "mithai", label: "Mithai Meets Coffee", price: 390, description: "Classic tiramisu with the deep roasted character of South Indian filter coffee." },
+  { id: 8, name: "Chocolate Truffle Slice", category: "oven", label: "From the Oven", price: 260, description: "Dark chocolate sponge, silky ganache and just enough bitterness." },
+  { id: 9, name: "Cardamom Cinnamon Roll", category: "oven", label: "From the Oven", price: 170, description: "A warm cinnamon spiral with green cardamom, brown sugar and vanilla glaze." },
+  { id: 10, name: "Butter Croissant", category: "oven", label: "From the Oven", price: 120, description: "Flaky, buttery and best enjoyed while the centre is still warm." },
+  { id: 11, name: "Blueberry Cheesecake", category: "oven", label: "From the Oven", price: 290, description: "Creamy baked cheesecake balanced with tart blueberry compote." },
+  { id: 12, name: "Sea-Salt Choco Chip Cookie", category: "oven", label: "From the Oven", price: 160, description: "Dark chocolate chunks, browned butter and a tiny scattering of sea salt." },
 ];
 
-const categories = [
-  "All Items",
-  "Hot Coffee",
-  "Cold Coffee",
-  "Non-Coffee Drinks",
-  "Bakery & Desserts",
-  "Cafe Bites",
+const filters = [
+  { id: "all", label: "Everything" },
+  { id: "coffee", label: "Coffee & Cold Brews" },
+  { id: "mithai", label: "Mithai Meets Coffee" },
+  { id: "oven", label: "From the Oven" },
 ];
 
-export default function MenuPage() {
+export default function HomePage() {
+  const [activeFilter, setActiveFilter] = useState("all");
   const [cart, setCart] = useState<Record<number, number>>({});
-  const [category, setCategory] = useState("All Items");
-  const [search, setSearch] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [message, setMessage] = useState("");
+  const [toast, setToast] = useState("");
 
-  const [customer, setCustomer] = useState({
-    name: "",
-    phone: "",
-    address: "",
-  });
-
-  const filteredProducts = products.filter((product) => {
-    const matchesCategory =
-      category === "All Items" || product.category === category;
-
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
-
-    return matchesCategory && matchesSearch;
-  });
-
-  const cartProducts = products.filter(
-    (product) => (cart[product.id] || 0) > 0
+  const visibleItems = useMemo(
+    () => activeFilter === "all" ? menuItems : menuItems.filter((item) => item.category === activeFilter),
+    [activeFilter]
   );
+  const cartItems = menuItems.filter((item) => (cart[item.id] || 0) > 0);
+  const count = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+  const total = cartItems.reduce((sum, item) => sum + item.price * cart[item.id], 0);
 
-  const cartCount = Object.values(cart).reduce(
-    (total, quantity) => total + quantity,
-    0
-  );
-
-  const subtotal = cartProducts.reduce(
-    (total, product) =>
-      total + product.price * cart[product.id],
-    0
-  );
+  function addItem(id: number) {
+    setCart((current) => ({ ...current, [id]: (current[id] || 0) + 1 }));
+    const item = menuItems.find((entry) => entry.id === id);
+    setToast(`${item?.name || "Item"} added to your order`);
+    window.setTimeout(() => setToast(""), 2300);
+  }
 
   function changeQuantity(id: number, amount: number) {
-    setCart((previous) => {
-      const next = { ...previous };
+    setCart((current) => {
+      const next = { ...current };
       const quantity = (next[id] || 0) + amount;
-
-      if (quantity <= 0) {
-        delete next[id];
-      } else {
-        next[id] = quantity;
-      }
-
+      if (quantity <= 0) delete next[id];
+      else next[id] = quantity;
       return next;
     });
   }
 
-  function addToCart(product: Product) {
-    changeQuantity(product.id, 1);
-    setMessage(`${product.name} added to your cart`);
-    setCartOpen(true);
-    setCheckoutOpen(false);
-  }
-
-  function buyNow(product: Product) {
-    setCart((previous) => ({
-      ...previous,
-      [product.id]: (previous[product.id] || 0) + 1,
-    }));
-
-    setCartOpen(true);
-    setCheckoutOpen(true);
-    setMessage("");
-  }
-
-  function removeItem(id: number) {
-    setCart((previous) => {
-      const next = { ...previous };
-      delete next[id];
-      return next;
-    });
-  }
-
-  function placeOrder(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    if (cartCount === 0) return;
-
-    setMessage(
-      "Your order details are ready! This is a demo checkout; no order has been submitted."
-    );
-    setCheckoutOpen(false);
+  function closeCart() {
+    setCartOpen(false);
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F0E6] text-[#3B241C]">
-
-      {/* TOP BAR */}
-      <div className="bg-[#3B241C] px-4 py-2 text-center text-[9px] tracking-[0.3em] text-white uppercase">
-        Welcome to Brew-heart Cafe · Coffee made with love
-      </div>
-
-      {/* NAVIGATION */}
-      <header className="sticky top-0 z-40 border-b border-[#3B241C]/10 bg-[#FFFDF9]/95 backdrop-blur-lg">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-
-          <a href="/" className="leading-none">
-            <span className="font-serif text-3xl">
-              brew-heart<span className="text-[#C89B5C]">.</span>
-            </span>
-            <span className="mt-1 block text-[8px] tracking-[0.3em] text-[#76513C] uppercase">
-              Coffee · Kitchen · Conversations
-            </span>
-          </a>
-
-          <nav className="hidden items-center gap-8 text-[10px] tracking-[0.2em] uppercase md:flex">
-            <a href="/" className="hover:text-[#C89B5C]">Home</a>
-            <a href="#menu" className="hover:text-[#C89B5C]">Our Menu</a>
-            <a href="#about" className="hover:text-[#C89B5C]">Our Story</a>
-            <a href="#contact" className="hover:text-[#C89B5C]">Contact</a>
-          </nav>
-
-          <button
-            onClick={() => {
-              setCartOpen(true);
-              setCheckoutOpen(false);
-            }}
-            className="bg-[#3B241C] px-5 py-3 text-[10px] tracking-[0.15em] text-white uppercase hover:bg-[#76513C]"
-          >
-            My Cart ({cartCount})
-          </button>
-
-        </div>
+    <main className="bh-site">
+      <a className="bh-skip" href="#main">Skip to content</a>
+      <header className="bh-nav" id="top">
+        <a className="bh-brand" href="#top">brew-heart<span>.</span></a>
+        <nav className="bh-nav-links" aria-label="Main navigation">
+          <a href="#top">Home</a><a href="#menu">The menu</a><a href="#story">Our story</a><a href="#contact">Find us</a>
+        </nav>
+        <button className="bh-order-button" onClick={() => setCartOpen(true)} aria-label={`Open order, ${count} items`}>
+          <span>Order now</span><span className="bh-cart-count">{count}</span>
+        </button>
       </header>
 
-      {/* IMAGE FIRST - HERO */}
-      <section className="relative h-[65vh] min-h-[430px] max-h-[750px] overflow-hidden">
-
-        <img
-          src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=2000"
-          alt="Warm specialty coffee being prepared in a cafe"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-
-        <div className="absolute inset-0 bg-black/35" />
-
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white">
-
-          <p className="mb-5 text-[10px] tracking-[0.4em] uppercase">
-            A little corner of happiness
-          </p>
-
-          <h1 className="font-serif text-6xl leading-tight sm:text-8xl">
-            Brewed with
-            <span className="block italic text-[#E8C99A]">
-              Heart.
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-lg text-sm leading-7 text-white/90">
-            Beautiful coffee, freshly baked treats and moments worth slowing down for.
-          </p>
-
-          <a
-            href="#menu"
-            className="mt-8 border border-white px-8 py-4 text-[10px] tracking-[0.2em] uppercase transition hover:bg-white hover:text-[#3B241C]"
-          >
-            Explore Our Menu ↓
-          </a>
-
-        </div>
-
-        <div className="absolute bottom-5 right-6 text-[9px] tracking-[0.2em] text-white/80 uppercase">
-          Good coffee. Good company.
-        </div>
-
-      </section>
-
-      {/* SMALL INTRO STRIP */}
-      <section className="border-b border-[#3B241C]/10 bg-[#EDE3D5] px-5 py-8 text-center">
-        <p className="font-serif text-2xl italic sm:text-3xl">
-          Your favourite coffee is waiting for you.
-        </p>
-        <p className="mt-2 text-[9px] tracking-[0.25em] text-[#76513C] uppercase">
-          Freshly prepared · Thoughtfully served · Always welcoming
-        </p>
-      </section>
-
-      {/* MENU */}
-      <section id="menu" className="mx-auto max-w-7xl px-5 py-20">
-
-        <div className="mb-12 text-center">
-
-          <p className="mb-4 text-[10px] tracking-[0.35em] text-[#A4774D] uppercase">
-            Made for your moments
-          </p>
-
-          <h2 className="font-serif text-5xl sm:text-7xl">
-            Explore Our Menu
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#76513C]">
-            From comforting classics to sweet little treats, discover
-            something that makes your day.
-          </p>
-
-        </div>
-
-        {/* SEARCH */}
-        <div className="mx-auto mb-8 max-w-md">
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search your favourite..."
-            className="w-full border border-[#3B241C]/20 bg-[#FFFDF9] px-5 py-4 text-sm outline-none focus:border-[#C89B5C]"
-          />
-        </div>
-
-        {/* CATEGORIES */}
-        <div className="mb-12 flex gap-2 overflow-x-auto pb-3">
-          {categories.map((item) => (
-            <button
-              key={item}
-              onClick={() => setCategory(item)}
-              className={`shrink-0 px-5 py-3 text-[9px] tracking-[0.15em] uppercase transition ${
-                category === item
-                  ? "bg-[#3B241C] text-white"
-                  : "border border-[#3B241C]/20 hover:border-[#C89B5C]"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
-        {/* PRODUCTS */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-
-          {filteredProducts.map((product) => (
-            <article
-              key={product.id}
-              className="group overflow-hidden border border-[#3B241C]/10 bg-[#FFFDF9] transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-
-              <div className="relative overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  className="h-64 w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-
-                <span className="absolute left-4 top-4 bg-[#F7F0E6] px-3 py-2 text-[9px] tracking-[0.15em] uppercase">
-                  {product.category}
-                </span>
-
-                <span className="absolute right-4 top-4 bg-[#3B241C] px-3 py-2 text-[10px] text-white">
-                  ₹{product.price}
-                </span>
-              </div>
-
-              <div className="p-6">
-
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-2xl">
-                    {product.name}
-                  </h3>
-                  <span className="text-xs text-[#C89B5C]">★ 4.8</span>
-                </div>
-
-                <p className="mt-3 min-h-[45px] text-xs leading-6 text-[#806B5D]">
-                  {product.description}
-                </p>
-
-                {/* QUANTITY */}
-                <div className="mt-5 flex items-center justify-between border-t border-[#3B241C]/10 pt-5">
-
-                  <div className="flex items-center border border-[#3B241C]/20">
-                    <button
-                      type="button"
-                      onClick={() => changeQuantity(product.id, -1)}
-                      className="px-4 py-2 hover:bg-[#EDE3D5]"
-                      aria-label={`Decrease ${product.name} quantity`}
-                    >
-                      −
-                    </button>
-
-                    <span className="min-w-8 text-center text-sm">
-                      {cart[product.id] || 0}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => changeQuantity(product.id, 1)}
-                      className="px-4 py-2 hover:bg-[#EDE3D5]"
-                      aria-label={`Increase ${product.name} quantity`}
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  <span className="text-xs font-semibold">
-                    ₹{product.price}
-                  </span>
-
-                </div>
-
-                {/* ACTION BUTTONS */}
-                <div className="mt-5 grid grid-cols-2 gap-2">
-
-                  <button
-                    type="button"
-                    onClick={() => addToCart(product)}
-                    className="bg-[#3B241C] px-3 py-4 text-[9px] font-semibold tracking-[0.12em] text-white uppercase transition hover:bg-[#76513C]"
-                  >
-                    Add to Cart
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => buyNow(product)}
-                    className="border border-[#C89B5C] px-3 py-4 text-[9px] font-semibold tracking-[0.12em] text-[#76513C] uppercase transition hover:bg-[#C89B5C] hover:text-[#3B241C]"
-                  >
-                    Buy Now ↗
-                  </button>
-
-                </div>
-
-              </div>
-            </article>
-          ))}
-
-        </div>
-
-        {filteredProducts.length === 0 && (
-          <p className="py-16 text-center font-serif text-2xl">
-            No matching items found.
-          </p>
-        )}
-
-      </section>
-
-      {/* ABOUT */}
-      <section id="about" className="grid bg-[#3B241C] text-white md:grid-cols-2">
-
-        <img
-          src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200"
-          alt="Cosy cafe interior"
-          className="h-[400px] w-full object-cover md:h-full"
-        />
-
-        <div className="flex flex-col justify-center px-8 py-16 sm:px-16">
-
-          <p className="mb-5 text-[10px] tracking-[0.3em] text-[#C89B5C] uppercase">
-            The Brew-heart feeling
-          </p>
-
-          <h2 className="font-serif text-5xl leading-tight sm:text-6xl">
-            More than coffee.
-            <span className="block italic text-[#C89B5C]">
-              A feeling.
-            </span>
-          </h2>
-
-          <p className="mt-7 text-sm leading-8 text-white/70">
-            We believe a café should be more than a place to grab
-            a drink. It should be a place to connect, relax, celebrate
-            and enjoy the little things.
-          </p>
-
-          <a
-            href="#menu"
-            className="mt-8 w-fit border-b border-[#C89B5C] pb-2 text-[10px] tracking-[0.2em] text-[#C89B5C] uppercase"
-          >
-            Find Your Favourite ↗
-          </a>
-
-        </div>
-
-      </section>
-
-      {/* FOOTER */}
-      <footer id="contact" className="bg-[#211712] px-5 py-14 text-white">
-
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
-
-          <div>
-            <h2 className="font-serif text-4xl">
-              brew-heart<span className="text-[#C89B5C]">.</span>
-            </h2>
-            <p className="mt-4 max-w-xs text-xs leading-7 text-white/55">
-              Good coffee, warm company and beautiful everyday moments.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="mb-5 text-[10px] tracking-[0.2em] text-[#C89B5C] uppercase">
-              Quick Links
-            </h3>
-            <div className="flex flex-col gap-3 text-xs text-white/65">
-              <a href="/">Home</a>
-              <a href="#menu">Our Menu</a>
-              <a href="#about">Our Story</a>
-              <a href="#contact">Contact</a>
+      <div id="main">
+        <section className="bh-hero">
+          <div className="bh-hero-copy">
+            <p className="bh-eyebrow">A little corner of happiness · Dehradun</p>
+            <h1>Good coffee.<br /><em>Soft moments.</em></h1>
+            <p className="bh-tagline">Coffee, conversations and thoda sa sukoon.</p>
+            <p className="bh-description">A warm cup, something fresh from the oven, and a little time that belongs only to you. Come as you are — your favourite corner is waiting.</p>
+            <div className="bh-hero-actions">
+              <a className="bh-button bh-button-dark" href="#menu">Explore the menu <span>↗</span></a>
+              <a className="bh-button bh-button-light" href="#story">A little about us</a>
             </div>
           </div>
-
-          <div>
-            <h3 className="mb-5 text-[10px] tracking-[0.2em] text-[#C89B5C] uppercase">
-              Get in touch
-            </h3>
-            <p className="text-xs leading-7 text-white/65">
-              Have a question? We'd love to hear from you.
-            </p>
-            <a
-              href="mailto:hello@brewheartcafe.com"
-              className="mt-3 inline-block text-xs text-[#C89B5C]"
-            >
-              hello@brewheartcafe.com
-            </a>
+          <div className="bh-hero-visual" aria-label="Illustration of a freshly brewed cup of coffee">
+            <div className="bh-hero-sun" /><div className="bh-arch-line" /><div className="bh-hero-table" />
+            <div className="bh-steam"><i /><i /><i /></div>
+            <div className="bh-hero-cup"><span>bh</span></div>
+            <div className="bh-hero-caption">slow mornings, warm hearts</div>
           </div>
+          <a className="bh-scroll-note" href="#menu">Scroll a little ↓</a>
+        </section>
 
+        <section className="bh-menu bh-section" id="menu">
+          <div className="bh-section-head">
+            <div><span className="bh-section-number">01 · Something lovely</span><h2 className="bh-section-title">A menu made<br /><em>for your mood.</em></h2></div>
+            <p className="bh-section-intro">From familiar coffee favourites to little Indian-inspired twists and oven-warm treats. Take your time — good things are worth choosing slowly.</p>
+          </div>
+          <div className="bh-menu-controls">
+            <div className="bh-tabs" role="tablist" aria-label="Menu categories">
+              {filters.map((filter) => <button key={filter.id} className={activeFilter === filter.id ? "bh-tab active" : "bh-tab"} onClick={() => setActiveFilter(filter.id)} role="tab" aria-selected={activeFilter === filter.id}>{filter.label}</button>)}
+            </div>
+            <span className="bh-menu-count">{visibleItems.length} little favourites</span>
+          </div>
+          <div className="bh-menu-grid">
+            {visibleItems.map((item) => (
+              <article className="bh-menu-item" key={item.id}>
+                <div><div className="bh-menu-category">{item.label}</div><h3>{item.name}</h3><p>{item.description}</p><button className="bh-add-button" onClick={() => addItem(item.id)}>Add to order +</button></div>
+                <div className="bh-menu-price">₹{item.price}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="bh-interlude">
+          <div className="bh-interlude-arch" /><div className="bh-interlude-sun" />
+          <div className="bh-interlude-copy"><span className="bh-section-number">A gentle reminder</span><h2>Stay for one more<br />cup of <em>something.</em></h2><p>There is no rush here. Let the coffee cool a little, let the conversation wander, let the day be kind.</p></div>
+        </section>
+
+        <section className="bh-story bh-section" id="story">
+          <blockquote>“Somewhere between a coffee shop and the feeling of finally having nowhere else to be.”</blockquote>
+          <div className="bh-story-copy"><span className="bh-section-number">02 · Our little story</span><p>Brew-heart began with a simple thought: cafés do not need to be loud to be memorable.</p><p>We borrowed the warmth of Indian homes, the slowness of old European cafés, a little brass, a little terracotta, plenty of coffee and created a place where the world is allowed to move a little slower.</p><p>Come for a cold coffee. Stay for cake. Forget to check the time.</p><div className="bh-signoff">made with warmth & thoda sa sukoon.</div></div>
+        </section>
+      </div>
+
+      <footer className="bh-footer" id="contact">
+        <h2>meet you over<br /><em>coffee?</em></h2>
+        <div className="bh-footer-grid">
+          <div><span className="bh-footer-label">Brew-heart Cafe</span><p>Coffee, conversations and thoda sa sukoon.<br />Made for slow mornings and softer evenings.</p></div>
+          <div><span className="bh-footer-label">A little note</span><p>Monday – Friday · 8 AM – 10 PM<br />Saturday – Sunday · 9 AM – 11 PM</p></div>
+          <div><span className="bh-footer-label">Say hello</span><p>Have a question? We'd love to hear from you.</p><a href="mailto:hello@brewheartcafe.com">hello@brewheartcafe.com</a></div>
         </div>
-
-        <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-6 text-center text-[9px] tracking-[0.2em] text-white/40 uppercase">
-          © {new Date().getFullYear()} Brew-heart Cafe · Made with heart
-        </div>
-
+        <div className="bh-copyright">© {new Date().getFullYear()} Brew-heart Cafe · made with heart</div>
       </footer>
 
-      {/* CART DRAWER */}
-      {cartOpen && (
-        <div
-          className="fixed inset-0 z-[90] flex justify-end bg-black/50"
-          onClick={() => {
-            setCartOpen(false);
-            setCheckoutOpen(false);
-          }}
-        >
-          <aside
-            onClick={(event) => event.stopPropagation()}
-            className="flex h-full w-full max-w-lg flex-col overflow-y-auto bg-[#FFFDF9] p-6 text-[#3B241C] sm:p-8"
-          >
+      {toast && <div className="bh-toast" role="status">{toast}</div>}
 
-            <div className="flex items-center justify-between border-b border-[#3B241C]/15 pb-6">
-
-              <div>
-                <p className="text-[9px] tracking-[0.2em] text-[#A4774D] uppercase">
-                  Brew-heart Cafe
-                </p>
-                <h2 className="mt-2 font-serif text-3xl">
-                  {checkoutOpen ? "Checkout" : "Your Shopping Bag"}
-                </h2>
+      {cartOpen && <div className="bh-drawer-overlay" onClick={closeCart}>
+        <aside className="bh-drawer" onClick={(event) => event.stopPropagation()} aria-label="Your order">
+          <div className="bh-drawer-head"><div><span className="bh-section-number">Brew-heart Cafe</span><h2>Your little order</h2></div><button onClick={closeCart} aria-label="Close order">×</button></div>
+          <div className="bh-receipt"><span>brew-heart.</span><small>your little café receipt</small></div>
+          <div className="bh-cart-items">
+            {cartItems.length === 0 ? <div className="bh-empty-cart"><span>☕</span><p>Your order is still daydreaming.</p><small>Add something lovely from the menu.</small></div> : cartItems.map((item) => (
+              <div className="bh-cart-item" key={item.id}>
+                <div><h3>{item.name}</h3><p>₹{item.price} each</p><div className="bh-quantity"><button onClick={() => changeQuantity(item.id, -1)} aria-label={`Remove one ${item.name}`}>−</button><span>{cart[item.id]}</span><button onClick={() => changeQuantity(item.id, 1)} aria-label={`Add one ${item.name}`}>+</button></div><button className="bh-remove" onClick={() => setCart((current) => { const next = { ...current }; delete next[item.id]; return next; })}>Remove</button></div>
+                <strong>₹{item.price * cart[item.id]}</strong>
               </div>
-
-              <button
-                onClick={() => {
-                  setCartOpen(false);
-                  setCheckoutOpen(false);
-                }}
-                className="border border-[#3B241C]/20 px-4 py-3"
-                aria-label="Close cart"
-              >
-                ✕
-              </button>
-
-            </div>
-
-            {message && (
-              <div className="mt-5 bg-[#EDE3D5] p-4 text-xs leading-6">
-                {message}
-              </div>
-            )}
-
-            {!checkoutOpen ? (
-              <>
-                <div className="flex-1 py-7">
-
-                  {cartProducts.length === 0 ? (
-                    <p className="py-12 text-center font-serif text-xl text-[#806B5D]">
-                      Your bag is empty. Add something lovely!
-                    </p>
-                  ) : (
-                    <div className="space-y-6">
-                      {cartProducts.map((product) => (
-                        <div
-                          key={product.id}
-                          className="flex gap-4 border-b border-[#3B241C]/10 pb-6"
-                        >
-
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            className="h-24 w-24 object-cover"
-                          />
-
-                          <div className="min-w-0 flex-1">
-
-                            <h3 className="font-serif text-xl">
-                              {product.name}
-                            </h3>
-
-                            <p className="mt-1 text-xs text-[#806B5D]">
-                              ₹{product.price} each
-                            </p>
-
-                            <div className="mt-3 flex items-center gap-4">
-
-                              <button
-                                onClick={() => changeQuantity(product.id, -1)}
-                                className="border border-[#3B241C]/20 px-3 py-1"
-                              >
-                                −
-                              </button>
-
-                              <span className="text-sm">
-                                {cart[product.id]}
-                              </span>
-
-                              <button
-                                onClick={() => changeQuantity(product.id, 1)}
-                                className="border border-[#3B241C]/20 px-3 py-1"
-                              >
-                                +
-                              </button>
-
-                            </div>
-
-                            <button
-                              onClick={() => removeItem(product.id)}
-                              className="mt-3 text-[9px] tracking-[0.15em] text-red-700 uppercase"
-                            >
-                              Remove item
-                            </button>
-
-                          </div>
-
-                          <p className="text-sm font-semibold">
-                            ₹{product.price * cart[product.id]}
-                          </p>
-
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                </div>
-
-                <div className="border-t border-[#3B241C]/15 pt-6">
-
-                  <div className="mb-3 flex justify-between text-sm">
-                    <span className="text-[#806B5D]">Subtotal</span>
-                    <span>₹{subtotal}</span>
-                  </div>
-
-                  <div className="mb-5 flex justify-between font-semibold">
-                    <span>Total</span>
-                    <span>₹{subtotal}</span>
-                  </div>
-
-                  <button
-                    disabled={cartCount === 0}
-                    onClick={() => {
-                      setCheckoutOpen(true);
-                      setMessage("");
-                    }}
-                    className="w-full bg-[#3B241C] py-4 text-[10px] tracking-[0.2em] text-white uppercase transition hover:bg-[#76513C] disabled:opacity-40"
-                  >
-                    Proceed to Checkout ↗
-                  </button>
-
-                  <button
-                    onClick={() => setCartOpen(false)}
-                    className="mt-4 w-full py-3 text-[9px] tracking-[0.2em] text-[#76513C] uppercase"
-                  >
-                    Continue Shopping
-                  </button>
-
-                </div>
-              </>
-            ) : (
-              <form onSubmit={placeOrder} className="flex-1 py-7">
-
-                <p className="mb-7 text-sm leading-7 text-[#806B5D]">
-                  Enter your details to prepare your order summary.
-                </p>
-
-                <label className="mb-2 block text-[10px] uppercase tracking-wider">
-                  Full Name
-                </label>
-
-                <input
-                  required
-                  value={customer.name}
-                  onChange={(event) =>
-                    setCustomer({ ...customer, name: event.target.value })
-                  }
-                  placeholder="Enter your name"
-                  className="mb-5 w-full border border-[#3B241C]/20 bg-transparent px-4 py-4 text-sm outline-none focus:border-[#C89B5C]"
-                />
-
-                <label className="mb-2 block text-[10px] uppercase tracking-wider">
-                  Phone Number
-                </label>
-
-                <input
-                  required
-                  type="tel"
-                  value={customer.phone}
-                  onChange={(event) =>
-                    setCustomer({ ...customer, phone: event.target.value })
-                  }
-                  placeholder="Enter your phone number"
-                  className="mb-5 w-full border border-[#3B241C]/20 bg-transparent px-4 py-4 text-sm outline-none focus:border-[#C89B5C]"
-                />
-
-                <label className="mb-2 block text-[10px] uppercase tracking-wider">
-                  Delivery Address
-                </label>
-
-                <textarea
-                  required
-                  value={customer.address}
-                  onChange={(event) =>
-                    setCustomer({ ...customer, address: event.target.value })
-                  }
-                  placeholder="Enter your address or pickup preference"
-                  rows={3}
-                  className="mb-6 w-full border border-[#3B241C]/20 bg-transparent px-4 py-4 text-sm outline-none focus:border-[#C89B5C]"
-                />
-
-                <div className="mb-6 flex justify-between border-y border-[#3B241C]/15 py-5 font-semibold">
-                  <span>Total</span>
-                  <span>₹{subtotal}</span>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#3B241C] py-4 text-[10px] tracking-[0.2em] text-white uppercase hover:bg-[#76513C]"
-                >
-                  Prepare Order Summary
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setCheckoutOpen(false)}
-                  className="mt-4 w-full py-3 text-[9px] tracking-[0.2em] uppercase"
-                >
-                  Back to Cart
-                </button>
-
-              </form>
-            )}
-
-          </aside>
-        </div>
-      )}
-
-      {/* FLOATING CART SHORTCUT */}
-      {cartCount > 0 && !cartOpen && (
-        <button
-          onClick={() => {
-            setCartOpen(true);
-            setCheckoutOpen(false);
-          }}
-          className="fixed bottom-5 left-5 z-50 bg-[#C89B5C] px-6 py-4 text-[10px] font-semibold tracking-[0.15em] text-[#3B241C] shadow-xl uppercase"
-        >
-          <span>View Cart · {cartCount} items · ₹{subtotal}</span>
-        </button>
-      )}
-
-      {/* AI ASSISTANT */}
-      <AIChatbot />
-
+            ))}
+          </div>
+          <div className="bh-cart-footer"><div><span>Subtotal</span><span>₹{total}</span></div><div><span>Taxes</span><span>Included</span></div><div className="bh-grand-total"><span>Total</span><span>₹{total}</span></div><button disabled={count === 0} onClick={() => { setToast("Your demo order is ready — thank you!"); setCart({}); setCartOpen(false); window.setTimeout(() => setToast(""), 2500); }}>Place demo order ↗</button><small>This is a demo checkout. No payment is collected.</small></div>
+        </aside>
+      </div>}
     </main>
   );
 }
