@@ -84,13 +84,13 @@ export default function HomePage() {
       <div id="main">
         <section className="bh-hero">
           <div className="bh-hero-copy">
-            <p className="bh-eyebrow">A little corner of happiness · Dehradun</p>
-            <h1>Good coffee.<br /><em>Soft moments.</em></h1>
-            <p className="bh-tagline">Coffee, conversations and thoda sa sukoon.</p>
-            <p className="bh-description">A warm cup, something fresh from the oven, and a little time that belongs only to you. Come as you are — your favourite corner is waiting.</p>
+            <p className="bh-eyebrow">Coffee · Conversations · Daydreams</p>
+            <h1>Caramel<br /><em>& Daydreams</em></h1>
+            <p className="bh-tagline">coffee, conversations & thoda sa sukoon.</p>
+            <p className="bh-description">A quiet little café for unhurried mornings, long conversations and cups worth remembering. Indian warmth meets the ease of a neighbourhood European coffee house.</p>
             <div className="bh-hero-actions">
-              <a className="bh-button bh-button-dark" href="#menu">Explore the menu <span>↗</span></a>
-              <a className="bh-button bh-button-light" href="#story">A little about us</a>
+              <a className="bh-button bh-button-dark" href="#menu">Explore the menu</a>
+              <a className="bh-button bh-button-light" href="#story">Our little story</a>
             </div>
           </div>
           <div className="bh-hero-visual" aria-label="Illustration of a freshly brewed cup of coffee">
@@ -99,13 +99,13 @@ export default function HomePage() {
             <div className="bh-hero-cup"><span>bh</span></div>
             <div className="bh-hero-caption">slow mornings, warm hearts</div>
           </div>
-          <a className="bh-scroll-note" href="#menu">Scroll a little ↓</a>
+          <a className="bh-scroll-note" href="#menu">Scroll slowly ↓</a>
         </section>
 
         <section className="bh-menu bh-section" id="menu">
           <div className="bh-section-head">
-            <div><span className="bh-section-number">01 · Something lovely</span><h2 className="bh-section-title">A menu made<br /><em>for your mood.</em></h2></div>
-            <p className="bh-section-intro">From familiar coffee favourites to little Indian-inspired twists and oven-warm treats. Take your time — good things are worth choosing slowly.</p>
+            <div><span className="bh-section-number">01 · From our kitchen</span><h2 className="bh-section-title">A menu made<br /><em>for lingering.</em></h2></div>
+            <p className="bh-section-intro">Familiar favourites, a little nostalgia and a few combinations that borrow equally from Indian kitchens and slow café mornings.</p>
           </div>
           <div className="bh-menu-controls">
             <div className="bh-tabs" role="tablist" aria-label="Menu categories">
@@ -125,12 +125,12 @@ export default function HomePage() {
 
         <section className="bh-interlude">
           <div className="bh-interlude-arch" /><div className="bh-interlude-sun" />
-          <div className="bh-interlude-copy"><span className="bh-section-number">A gentle reminder</span><h2>Stay for one more<br />cup of <em>something.</em></h2><p>There is no rush here. Let the coffee cool a little, let the conversation wander, let the day be kind.</p></div>
+          <div className="bh-interlude-copy"><span className="bh-section-number">05:47 PM · slow hours</span><h2>Stay for sunset.</h2><p>One more coffee. One more conversation. The evening can wait a little longer.</p></div>
         </section>
 
         <section className="bh-story bh-section" id="story">
           <blockquote>“Somewhere between a coffee shop and the feeling of finally having nowhere else to be.”</blockquote>
-          <div className="bh-story-copy"><span className="bh-section-number">02 · Our little story</span><p>Brew-heart began with a simple thought: cafés do not need to be loud to be memorable.</p><p>We borrowed the warmth of Indian homes, the slowness of old European cafés, a little brass, a little terracotta, plenty of coffee and created a place where the world is allowed to move a little slower.</p><p>Come for a cold coffee. Stay for cake. Forget to check the time.</p><div className="bh-signoff">made with warmth & thoda sa sukoon.</div></div>
+          <div className="bh-story-copy"><span className="bh-section-number">02 · Our little story</span><p>Brew-heart Cafe began with a simple thought: cafés do not need to be loud to be memorable.</p><p>We borrowed the warmth of Indian homes, the slowness of old European cafés, a little brass, a little terracotta, plenty of coffee and created a place where the world is allowed to move a little slower.</p><p>Come for a cold coffee. Stay for cake. Forget to check the time.</p><div className="bh-signoff">made with warmth & thoda sa sukoon.</div></div>
         </section>
       </div>
 
